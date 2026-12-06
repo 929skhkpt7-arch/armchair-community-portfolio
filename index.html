@@ -611,7 +611,7 @@ button[onclick^="download_"]{
 <section class="hero">
   <div class="hero-badge">Armchair Insider Lounge</div>
   <h1>Most Popular <em>Community</em><br>Portfolio Positions</h1>
-  <p class="hero-sub">August 8 – November 8, 2026 &nbsp;·&nbsp; Top 100 Tickers</p>
+  <p class="hero-sub">September 6 – December 6, 2026 &nbsp;·&nbsp; Top 100 Tickers</p>
   <p class="hero-desc">
     A snapshot of the 100 most commonly held positions shared by members across our Buy, Sell, and Community Portfolio sections — ranked by member holdings and enriched with yield and asset class data.
   </p>
@@ -628,27 +628,27 @@ button[onclick^="download_"]{
       <div class="insight-card">
         <div class="insight-label">Most Held Ticker</div>
         <div class="insight-value gold">PFFA</div>
-        <div class="insight-meta">Virtus InfraCap U.S. Preferred Stock ETF<br>16 member holdings</div>
+        <div class="insight-meta">Virtus InfraCap U.S. Preferred Stock ETF<br>15 member holdings</div>
       </div>
       <div class="insight-card">
         <div class="insight-label">Highest Yield</div>
-        <div class="insight-value green">60.91%</div>
-        <div class="insight-meta">MSTY — YieldMax MSTR Option Income Strategy ETF</div>
+        <div class="insight-value green">73.90%</div>
+        <div class="insight-meta">YETH — Roundhill Ether Covered Call Strategy ETF</div>
       </div>
       <div class="insight-card">
         <div class="insight-label">Highest Avg Allocation</div>
-        <div class="insight-value gold">8.27%</div>
-        <div class="insight-meta">QQQI — NEOS Nasdaq-100 High Income ETF</div>
+        <div class="insight-value gold">25.50%</div>
+        <div class="insight-meta">STRC — Strategy Series A Stretch Preferred Stock</div>
       </div>
       <div class="insight-card insight-card-readable">
         <div class="insight-label">Most Common Type</div>
         <div class="insight-value gold">CEFs</div>
-        <div class="insight-meta">43 positions<br>Most represented broad asset class</div>
+        <div class="insight-meta">41 positions<br>Most represented broad asset class</div>
       </div>
       <div class="insight-card">
         <div class="insight-label">Tickers Tracked</div>
         <div class="insight-value gold">100</div>
-        <div class="insight-meta">549 total member holdings across 7 broad asset types</div>
+        <div class="insight-meta">471 total member holdings across 8 broad asset types</div>
       </div>
     </div>
   </section>
@@ -701,7 +701,7 @@ button[onclick^="download_"]{
       <span class="row-count" id="rowCount">100 positions</span>
     
     <button onclick="download_mainTable()" style="display:inline-flex;align-items:center;gap:7px;padding:9px 16px;background:#1F6B47;color:#fff;border:none;border-radius:7px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:.02em;transition:background .15s;white-space:nowrap;" onmouseover="this.style.background='#174f34'" onmouseout="this.style.background='#1F6B47'">⬇ Download Table as Excel</button>
-    <a class="pdf-btn" href="COMMUNITY PORTFOLIO SUMMARY - TOP 100 PORTFOLIO (August 8-Nov 8).pdf" target="_blank" rel="noopener">▣ View PDF</a>
+    <a class="pdf-btn" href="COMMUNITY%20PORTFOLIO%20SUMMARY%20-%20TOP%20100%20PORTFOLIO%20%28September-December%29.pdf" target="_blank" rel="noopener">▣ View PDF</a>
   </div>
 
     <div class="table-wrap">
@@ -1174,7 +1174,110 @@ const COMMUNITY_RAW_NOV8 = `
 100	FEPI	REX FANG & Innovation Equity Premium Income ETF	2	2.79%	25.22%	Technology covered-call ETF	Monthly
 `;
 
-DATA = COMMUNITY_RAW_NOV8.trim().split('\n').map(line => {
+const COMMUNITY_RAW_DEC6 = `
+1	PFFA	Virtus InfraCap U.S. Preferred Stock ETF	15	4.02%	11.82%	Preferred-stock ETF	Monthly
+2	FSCO	FS Credit Opportunities Corp.	14	2.62%	14.06%	Public and private credit CEF	Monthly
+3	MLPI	NEOS MLP & Energy Infrastructure High Income ETF	13	3.93%	14.10%	Energy infrastructure options-income ETF	Monthly
+4	CSWC	Capital Southwest Corporation	13	2.71%	10.74%	BDC	Monthly
+5	ARCC	Ares Capital Corporation	12	3.14%	10.06%	BDC	Quarterly
+6	CEFS	Saba Opportunistic Hedged Closed-End Funds ETF	11	3.25%	16.94%	Hedged CEF-of-funds ETF	Quarterly
+7	QQQI	NEOS Nasdaq-100 High Income ETF	10	8.97%	14.24%	Nasdaq-100 options-income ETF	Monthly
+8	KSLV	Kurv Silver Enhanced Income ETF	10	1.40%	39.49%	Silver options-income ETF	Monthly
+9	KGLD	Kurv Gold Enhanced Income ETF	10	2.19%	17.03%	Gold options-income ETF	Monthly
+10	IWMI	NEOS Russell 2000 High Income ETF	10	3.92%	14.59%	U.S. small-cap options-income ETF	Monthly
+11	ADX	Adams Diversified Equity Fund, Inc.	10	4.78%	9.45%	U.S. equity CEF	Quarterly
+12	SPYI	NEOS S&P 500 High Income ETF	9	7.42%	12.26%	S&P 500 options-income ETF	Monthly
+13	PDI	PIMCO Dynamic Income Fund	9	2.52%	18.61%	Multisector bond CEF	Monthly
+14	NIHI	NEOS MSCI EAFE High Income ETF	9	2.57%	10.49%	Developed international equity options-income ETF	Monthly
+15	IYRI	NEOS Real Estate High Income ETF	9	2.53%	11.00%	Real estate options-income ETF	Monthly
+16	HTGC	Hercules Capital, Inc.	9	2.26%	11.87%	BDC	Quarterly
+17	QDVO	Amplify CWP Growth & Income ETF	8	2.76%	10.84%	Growth equity covered-call ETF	Monthly
+18	PTY	PIMCO Corporate & Income Opportunity Fund	8	2.83%	13.55%	Multisector bond CEF	Monthly
+19	MAIN	Main Street Capital Corporation	8	1.87%	7.49%	BDC	Monthly
+20	IDVO	Amplify CWP International Enhanced Dividend Income ETF	8	2.87%	5.88%	International equity covered-call ETF	Monthly
+21	GPIX	Goldman Sachs S&P 500 Core Premium Income ETF	8	4.46%	8.32%	S&P 500 options-income ETF	Monthly
+22	GPIQ	Goldman Sachs Nasdaq-100 Core Premium Income ETF	8	3.34%	10.63%	Nasdaq-100 options-income ETF	Monthly
+23	BTCI	NEOS Bitcoin High Income ETF	8	1.66%	26.82%	Bitcoin options-income ETF	Monthly
+24	TYG	Tortoise Energy Infrastructure Corp.	7	2.91%	15.35%	Energy infrastructure CEF	Monthly
+25	FDUS	Fidus Investment Corporation	7	2.15%	11.38%	BDC	Quarterly
+26	BXSL	Blackstone Secured Lending Fund	7	2.55%	13.46%	BDC	Quarterly
+27	UTF	Cohen & Steers Infrastructure Fund	6	3.07%	7.70%	Global infrastructure CEF	Monthly
+28	PBDC	Putnam BDC Income ETF	6	2.33%	11.49%	ETF investing in BDCs	Quarterly
+29	OVL	Overlay Shares Large Cap Equity ETF	6	4.94%	10.89%	U.S. large-cap equity ETF with options overlay	Monthly
+30	KQQQ	Kurv Technology Titans Select ETF	6	3.49%	17.33%	Technology equity options-income ETF	Monthly
+31	KCOP	Kurv Copper & Mining Enhanced Income ETF	6	1.23%	17.61%	Copper and mining options-income ETF	Monthly
+32	EMO	ClearBridge Energy Midstream Opportunity Fund	6	3.56%	9.99%	Midstream energy CEF	Monthly
+33	ASGI	abrdn Global Infrastructure Income Fund	6	2.27%	12.72%	Global infrastructure CEF	Monthly
+34	UTG	Reaves Utility Income Fund	5	1.76%	7.70%	Utilities equity CEF	Monthly
+35	TRIN	Trinity Capital Inc.	5	3.27%	11.87%	BDC	Monthly
+36	THQ	abrdn Healthcare Opportunities Fund	5	1.71%	10.30%	Healthcare equity CEF	Monthly
+37	DIVO	Amplify CWP Enhanced Dividend Income ETF	5	3.04%	6.55%	U.S. dividend equity covered-call ETF	Monthly
+38	ADAMK	Adamas Trust, Inc. 9.60% Senior Notes due 2031	5	2.83%	10.32%	Exchange-listed senior unsecured note	Quarterly
+39	RQI	Cohen & Steers Quality Income Realty Fund	4	1.41%	9.15%	Listed real estate CEF	Monthly
+40	RLTY	Cohen & Steers Real Estate Opportunities and Income Fund	4	1.59%	9.04%	Real estate and preferred securities CEF	Monthly
+41	PFN	PIMCO Income Strategy Fund II	4	2.55%	14.22%	Multisector bond CEF	Monthly
+42	PDO	PIMCO Dynamic Income Opportunities Fund	4	3.13%	13.23%	Multisector bond CEF	Monthly
+43	HQL	abrdn Life Sciences Investors	4	1.64%	33.31%	Life sciences equity CEF	Quarterly
+44	GAB	Gabelli Equity Trust Inc.	4	5.02%	11.17%	Equity CEF	Quarterly
+45	DX	Dynex Capital, Inc.	4	4.05%	20.50%	Mortgage REIT common stock	Monthly
+46	XLEI	State Street Energy Select Sector SPDR Premium Income ETF	3	1.18%	20.64%	Energy equity options-income ETF	Monthly
+47	XBCI	NEOS Boosted Bitcoin High Income ETF	3	11.15%	37.39%	Leveraged Bitcoin options-income ETF	Monthly
+48	SRV	NXG Cushing Midstream Energy Fund	3	1.72%	17.00%	Midstream energy CEF	Monthly
+49	PCN	PIMCO Corporate & Income Strategy Fund	3	2.72%	13.24%	Multisector bond CEF	Monthly
+50	PAXS	PIMCO Access Income Fund	3	2.61%	14.40%	Multisector bond CEF	Monthly
+51	OVF	Overlay Shares Foreign Equity ETF	3	3.19%	14.00%	International equity ETF with options overlay	Monthly
+52	NXG	NXG NextGen Infrastructure Income Fund	3	1.79%	15.60%	Infrastructure equity CEF	Monthly
+53	NML	Neuberger Energy Infrastructure and Income Fund Inc.	3	1.53%	8.43%	Energy infrastructure CEF	Monthly
+54	MEGI	NYLIM CBRE Global Infrastructure Megatrends Term Fund	3	0.88%	10.50%	Global infrastructure CEF	Monthly
+55	LGI	Lazard Global Total Return and Income Fund	3	1.06%	11.20%	Global equity and currency CEF	Monthly
+56	KIO	KKR Income Opportunities Fund	3	2.42%	14.85%	Loans and high-yield bond CEF	Monthly
+57	JRI	Nuveen Real Asset Income and Growth Fund	3	2.13%	14.14%	Real assets equity and debt CEF	Monthly
+58	JFR	Nuveen Floating Rate Income Fund	3	7.09%	13.33%	Floating-rate loan CEF	Monthly
+59	IAUI	NEOS Gold High Income ETF	3	2.70%	12.50%	Gold options-income ETF	Monthly
+60	GOF	Guggenheim Strategic Opportunities Fund	3	4.04%	25.29%	Multisector credit CEF	Monthly
+61	FOF	Cohen & Steers Closed-End Opportunity Fund	3	0.70%	8.83%	CEF of funds	Monthly
+62	BME	BlackRock Health Sciences Trust	3	1.28%	6.72%	Healthcare equity CEF	Monthly
+63	YETH	Roundhill Ether Covered Call Strategy ETF	2	2.64%	73.90%	Ether covered-call ETF	Weekly
+64	XSHP	Kurv SpaceX Enhanced Income ETF	2	3.03%	33.18%	Single-stock options-income ETF	Monthly
+65	WDI	Western Asset Diversified Income Fund	2	1.49%	16.05%	Multisector bond CEF	Monthly
+66	TSYX	TSPY Lift ETF	2	0.30%	16.14%	Leveraged equity-income ETF	Weekly
+67	TLTW	iShares 20+ Year Treasury Bond BuyWrite Strategy ETF	2	7.12%	11.12%	Long-term Treasury covered-call ETF	Monthly
+68	TDAX	TDAQ Lift ETF	2	0.17%	23.79%	Leveraged Nasdaq-100 income ETF	Weekly
+69	SCE.PR.M	SCE Trust VII 7.50% Trust Preference Securities	2	0.90%	8.81%	Utility trust preferred security	Quarterly
+70	RFI	Cohen & Steers Total Return Realty Fund	2	1.33%	9.08%	Listed real estate CEF	Monthly
+71	PTA	Cohen & Steers Tax-Advantaged Preferred Securities and Income Fund	2	3.34%	9.58%	Preferred-securities CEF	Monthly
+72	PFE	Pfizer Inc.	2	2.36%	5.96%	Pharmaceutical common stock	Quarterly
+73	OTF	Blue Owl Technology Finance Corp.	2	3.41%	15.68%	Technology-focused BDC	Quarterly
+74	OBDC	Blue Owl Capital Corporation	2	1.69%	11.58%	BDC	Quarterly
+75	NCDL	Nuveen Churchill Direct Lending Corp.	2	1.90%	8.80%	BDC	Quarterly
+76	MSTY	YieldMax MSTR Option Income Strategy ETF	2	0.20%	68.48%	Single-stock options-income ETF	Weekly
+77	MSDL	Morgan Stanley Direct Lending Fund	2	1.90%	9.90%	BDC	Quarterly
+78	JEPQ	JPMorgan Nasdaq Equity Premium Income ETF	2	2.37%	12.09%	U.S. growth equity options-income ETF	Monthly
+79	JAAA	Janus Henderson AAA CLO ETF	2	4.68%	5.23%	AAA-rated CLO debt ETF	Monthly
+80	IDV	iShares International Select Dividend ETF	2	1.65%	5.87%	International dividend equity ETF	Quarterly
+81	HTD	John Hancock Tax-Advantaged Dividend Income Fund	2	2.26%	8.36%	Dividend equity and preferred-securities CEF	Monthly
+82	HAKY	Amplify HACK Cybersecurity Covered Call ETF	2	2.27%	14.18%	Cybersecurity covered-call ETF	Monthly
+83	GOOP	Kurv Yield Premium Strategy Google (GOOGL) ETF	2	1.35%	18.74%	Single-stock options-income ETF	Monthly
+84	GDXW	Roundhill Gold Miners WeeklyPay ETF	2	0.73%	59.92%	Leveraged gold-miners equity ETF	Weekly
+85	FTGC	First Trust Global Tactical Commodity Strategy Fund	2	0.60%	15.56%	Broad commodity futures ETF	Quarterly
+86	FSK	FS KKR Capital Corp.	2	1.16%	17.32%	BDC	Quarterly
+87	ET	Energy Transfer LP	2	1.42%	7.13%	Midstream energy master limited partnership	Quarterly
+88	ENB	Enbridge Inc.	2	1.49%	5.76%	Energy infrastructure common stock	Quarterly
+89	DSU	BlackRock Debt Strategies Fund	2	2.70%	14.10%	Floating-rate loan and high-yield bond CEF	Monthly
+90	DSL	DoubleLine Income Solutions Fund	2	2.10%	13.88%	Global multisector bond CEF	Monthly
+91	BUI	BlackRock Utility and Infrastructure Trust	2	3.00%	16.87%	Utilities and infrastructure options-income CEF	Monthly
+92	BST	BlackRock Science and Technology Trust	2	4.07%	12.29%	Technology equity options-income CEF	Monthly
+93	BGH	Barings Global Short Duration High Yield Fund	2	3.15%	12.18%	Short-duration high-yield credit CEF	Monthly
+94	BBDC	Barings BDC, Inc.	2	2.29%	12.53%	BDC	Quarterly
+95	AWP	abrdn Global Premier Properties Fund	2	1.26%	11.70%	Global real estate equity CEF	Monthly
+96	ARDC	Ares Dynamic Credit Allocation Fund, Inc.	2	2.75%	12.21%	Multisector credit CEF	Monthly
+97	AOD	abrdn Total Dynamic Dividend Fund	2	3.55%	12.41%	Global dividend equity CEF	Monthly
+98	AGNC	AGNC Investment Corp.	2	4.46%	18.27%	Mortgage REIT common stock	Monthly
+99	ADAMH	Adamas Trust, Inc. 9.875% Senior Notes due 2030	2	2.58%	10.33%	Exchange-listed senior unsecured note	Quarterly
+100	STRC	Strategy Inc 9.0% SERIES A PERPETUAL STRETCH PREF STK	1	25.50%	13.78%	Variable-rate perpetual preferred stock	Daily
+`;
+
+DATA = COMMUNITY_RAW_DEC6.trim().split('\n').map(line => {
   const [rank,ticker,name,holdings,alloc,yieldPct,type,freq] = line.split('\t');
   return {rank:Number(rank),ticker,name,holdings:Number(holdings),alloc:parseFloat(alloc),yield:parseFloat(yieldPct),type,freq};
 });
@@ -1185,13 +1288,14 @@ let currentFilter = 'all';
 
 function broadType(type) {
   const t = type.toLowerCase().trim();
+  if (/\betf\b/.test(t)) return 'ETFs';
   if (t.includes('closed-end') || t.startsWith('cef') || t.includes(' cef') || t.includes('cef-of') || t.includes('interval fund')) return 'CEFs';
   if (t.startsWith('etf') || t.includes(' etf') || t.endsWith('etf') || t.includes('options-income etf') || t.includes('income etf')) return 'ETFs';
   if (t.startsWith('bdc') || t.includes(' bdc') || t.includes('non-traded bdc')) return 'BDCs';
   if (t.startsWith('reit') || t.includes(' reit') || t.includes('mreit')) return 'REITs';
-  if (t.startsWith('preferred') || t.includes('preferred stock')) return 'Preferreds';
-  if (t.includes('exchange-traded debt') || t.includes('senior notes') || t.includes('senior unsecured notes') || t.includes('baby bond')) return 'Debt / Notes';
-  if (t.includes('mlp')) return 'MLPs';
+  if (t.startsWith('preferred') || t.includes('preferred stock') || t.includes('preferred security')) return 'Preferreds';
+  if (t.includes('exchange-traded debt') || t.includes('senior notes') || t.includes('senior unsecured note') || t.includes('baby bond')) return 'Debt / Notes';
+  if (t.includes('mlp') || t.includes('master limited partnership')) return 'MLPs';
   if (t.includes('mutual fund')) return 'Mutual Funds';
   if (t.includes('common stock') || t.includes('equity')) return 'Equities';
   return 'Other';
@@ -1370,7 +1474,7 @@ function download_mainTable() {
   var ws = XLSX.utils.aoa_to_sheet(rows);
   var wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Report');
-  XLSX.writeFile(wb, 'CommunityPortfolio_August8-November8_2026.xlsx');
+  XLSX.writeFile(wb, 'CommunityPortfolio_September6-December6_2026.xlsx');
 }
 </script>
 <script src="vendor/gsap.min.js"></script>
